@@ -1,0 +1,19 @@
+[project]
+name = "chat"
+authors = [
+    { name = "Frappe Technologies Pvt. Ltd.", email = "hello@frappe.io" }
+]
+description = "Chat application for frappe"
+requires-python = ">=3.10"
+readme = "README.md"
+dynamic = ["version"]
+dependencies = [
+    # frappe -- https://github.com/frappe/frappe is installed via 'bench init'
+]
+
+[build-system]
+requires = ["flit_core >=3.4,<4"]
+build-backend = "flit_core.buildapi"
+
+[tool.flit.module]
+name = "chat"
