@@ -7,6 +7,11 @@ from chat.utils import get_full_name
 
 
 def execute():
+    # One-time migration from Frappe's old built-in chat, whose Chat Room User had an is_admin column.
+    # On sites whose chat data is already in this app's format that column does not exist; running it
+    # there failed with "Unknown column 'is_admin'" (e.g. installing chat on a restored site).
+    if not frappe.db.has_column("Chat Room User", "is_admin"):
+        return
     migrate_rooms()
     migrate_messages()
 
